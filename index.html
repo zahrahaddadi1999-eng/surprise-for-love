@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>سورپرایز</title>
+<style>
+body{
+font-family:tahoma;
+text-align:center;
+background:#ffe6f0;
+padding:50px;
+}
+button{
+padding:12px 20px;
+margin:10px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-size:18px;
+}
+#result{
+margin-top:30px;
+font-size:24px;
+display:none;
+}
+</style>
+</head>
+<body>
+
+<h1>🎁 یک مأموریت مهم برای تو!</h1>
+<p>برای فهمیدن سورپرایز، یکی از گزینه‌ها را انتخاب کن:</p>
+
+<button onclick="showResult()">من خیلی باحالم 😎</button>
+<button onclick="showResult()">من فوق‌العاده باحالم 🤩</button>
+<button onclick="showResult()">من از همه باحال‌ترم 👑</button>
+
+<div id="result">
+<h2>😂 اشتباه!</h2>
+<p>جواب درست اینه:</p>
+<h1>❤️ دوست‌دخترم از همه باحال‌تره ❤️</h1>
+<p>جایزه‌ات: یک بغل گنده و یک بوس 😘</p>
+</div>
+
+<script>
+function showResult(){
+document.getElementById("result").style.display="block";
+}
+</script>
+
+</body>
+</html>
