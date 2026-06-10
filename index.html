@@ -2,50 +2,59 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<title>سورپرایز</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ناناسی و هوشونو ❤️</title>
 <style>
-body{
-font-family:tahoma;
-text-align:center;
-background:#ffe6f0;
-padding:50px;
-}
-button{
-padding:12px 20px;
-margin:10px;
-border:none;
-border-radius:12px;
-cursor:pointer;
-font-size:18px;
-}
-#result{
-margin-top:30px;
-font-size:24px;
-display:none;
-}
+body{margin:0;font-family:tahoma;background:#ffe6f0;display:flex;justify-content:center;align-items:center;min-height:100vh;text-align:center;overflow:hidden}
+.box{padding:30px;max-width:700px}
+button{padding:12px 25px;margin:10px;border:none;border-radius:15px;font-size:18px;cursor:pointer;position:relative}
+.heart{position:fixed;font-size:25px;animation:fall 5s linear infinite}
+@keyframes fall{from{transform:translateY(-100px)}to{transform:translateY(110vh)}}
+.choice{display:inline-block;padding:20px;margin:15px;background:white;border-radius:20px;cursor:pointer;font-size:20px}
 </style>
 </head>
 <body>
-
-<h1>🎁 یک مأموریت مهم برای تو!</h1>
-<p>برای فهمیدن سورپرایز، یکی از گزینه‌ها را انتخاب کن:</p>
-
-<button onclick="showResult()">من خیلی باحالم 😎</button>
-<button onclick="showResult()">من فوق‌العاده باحالم 🤩</button>
-<button onclick="showResult()">من از همه باحال‌ترم 👑</button>
-
-<div id="result">
-<h2>😂 اشتباه!</h2>
-<p>جواب درست اینه:</p>
-<h1>❤️ دوست‌دخترم از همه باحال‌تره ❤️</h1>
-<p>جایزه‌ات: یک بغل گنده و یک بوس 😘</p>
-</div>
-
+<div class="box" id="content"><button onclick="step1()">کلیک کن ❤️</button></div>
 <script>
-function showResult(){
-document.getElementById("result").style.display="block";
+function step1(){
+content.innerHTML=`<h1>ناناسی سلام ❤️</h1><button onclick="step2()">ادامه</button>`
+}
+function step2(){
+content.innerHTML=`<h2>اگر درست جواب بدی میری مرحله بعد 😏</h2>
+<p>اگر اشتباه جواب بدی فقط با یک بوس این مرحله رو ترک میکنی 😘</p>
+<h3>19 July 2021 چه روزیه؟</h3>
+<button onclick="correct()">اتصال هوشونو و ناناسی ❤️</button>
+<button id="wrongBtn" onmouseover="moveButton()">روز بزرگداشت غلامرضا کص‌موتوریان 🤣</button>`
+}
+function moveButton(){
+let btn=document.getElementById("wrongBtn");
+btn.style.left=(Math.random()*200-100)+"px";
+btn.style.top=(Math.random()*100-50)+"px";
+}
+function correct(){
+for(let i=0;i<80;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML=Math.random()>0.5?"❤️":"💖";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(h);
+}
+content.innerHTML=`<h1>🎉 آفرین!</h1><h2>یک جعبه را انتخاب کن ❤️</h2>
+<div class="choice" onclick="poem()">🎁 جعبه اول</div>
+<div class="choice" onclick="poem()">🎁 جعبه دوم</div>`
+}
+function poem(){
+content.innerHTML=`<h1>❤️ هوشونو و ناناسی ❤️</h1>
+<p style="font-size:24px;line-height:2;">
+سیر نمی‌شوم ز تو نیست جز این گناه من<br><br>
+سیر مشو ز رحمتم ای دو جهان پناه من<br><br>
+سیر و ملول شد ز من خنب و سقا و مشک او<br><br>
+تشنه‌تر است هر زمان ماهی آب خواه من
+</p>
+<p>برای نمایش عکس، فایل عکس را با نام <b>love.jpg</b> کنار این فایل قرار بده.</p>
+<h2>💖 دوستت دارم 💖</h2>`
 }
 </script>
-
 </body>
 </html>
